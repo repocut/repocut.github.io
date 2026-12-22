@@ -1,0 +1,38 @@
+{
+  "brand": "RepoCut",
+  "handle": "@repocut.hq",
+  "hubUrl": "https://repocut.github.io",
+  "dmKeyword": "TOOL",
+  "links": [
+    {
+      "id": "01-impeccable",
+      "pillar": "GitHub Repo",
+      "title": "pbakaus/impeccable",
+      "subtitle": "Stops coding agents from shipping generic AI UI templates",
+      "url": "https://github.com/pbakaus/impeccable",
+      "command": "npx impeccable install",
+      "isAffiliate": false,
+      "addedDate": "2026-12-22"
+    },
+    {
+      "id": "02-localsend",
+      "pillar": "Windows App",
+      "title": "LocalSend",
+      "subtitle": "Free, encrypted AirDrop for Windows, iPhone, Android, Mac & Linux",
+      "url": "https://localsend.org",
+      "command": "winget install -e --id LocalSend.LocalSend",
+      "isAffiliate": false,
+      "addedDate": "2026-12-23"
+    },
+    {
+      "id": "03-tinywow",
+      "pillar": "Useful Website",
+      "title": "TinyWow",
+      "subtitle": "200+ free PDF, image, video & Excel tools (1-hour auto-delete)",
+      "url": "https://tinywow.com",
+      "command": null,
+      "isAffiliate": false,
+      "addedDate": "2026-12-24"
+    }
+  ]
+}
