@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RepoCut — Free Repos, Websites &amp; Windows Apps</title>
+<meta name="description" content="Every trending GitHub repo, free website, and Windows app featured by RepoCut — organized with one-line install commands." />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+  :root {
+    --bg: #080B12;
+    --card: #101521;
+    --border: rgba(255,255,255,0.12);
+    --text: #FFFFFF;
+    --muted: rgba(255,255,255,0.68);
+    --accent: #E63919;
+    --lime: #B7F34A;
+    --paper: #F3F0E8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(760px 520px at 85% 0%, rgba(230,57,25,0.22), transparent 62%),
+      radial-gradient(720px 500px at 12% 22%, rgba(183,243,74,0.12), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 36px 18px 64px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 28px; }
+  .logo-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 22px; border-radius: 999px;
+    background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.16);
+    font-weight: 900; font-size: 16px; letter-spacing: 0.01em; margin-bottom: 18px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  h1 {
+    font-size: clamp(32px, 7vw, 48px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.02;
+    margin-bottom: 10px;
+  }
+  h1 span { color: var(--lime); }
+  .tagline { color: var(--muted); font-size: 15px; line-height: 1.45; max-width: 480px; margin: 0 auto 20px; }
+  .socials {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px;
+  }
+  .soc {
+    text-decoration: none; color: var(--text);
+    padding: 9px 16px; border-radius: 999px;
+    background: rgba(255,255,255,0.07); border: 1px solid var(--border);
+    font-size: 13px; font-weight: 700; transition: 0.16s ease;
+  }
+  .soc:hover { border-color: var(--lime); color: var(--lime); transform: translateY(-1px); }
+  .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+  .search {
+    width: 100%; padding: 14px 18px; border-radius: 16px;
+    background: var(--card); border: 1.5px solid var(--border); color: var(--text);
+    font-size: 15px; outline: none; font-family: inherit;
+  }
+  .search:focus { border-color: var(--lime); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fbtn {
+    padding: 8px 15px; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--muted); border: 1.5px solid var(--border);
+    font-size: 13px; font-weight: 700; font-family: inherit; transition: 0.15s ease;
+  }
+  .fbtn.active { background: var(--lime); color: #080B12; border-color: var(--lime); }
+  .list { display: flex; flex-direction: column; gap: 14px; }
+  .card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 22px;
+    padding: 20px 20px 18px; transition: 0.16s ease;
+  }
+  .card:hover { border-color: rgba(183,243,74,0.45); transform: translateY(-2px); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .pillar {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 999px;
+  }
+  .p-repo { background: rgba(183,243,74,0.14); color: var(--lime); border: 1px solid rgba(183,243,74,0.4); }
+  .p-win { background: rgba(230,57,25,0.16); color: #FF8A75; border: 1px solid rgba(230,57,25,0.45); }
+  .p-web { background: rgba(255,255,255,0.1); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28); }
+  .date { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+  .title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: var(--muted); line-height: 1.45; margin-bottom: 14px; }
+  .cmd-box {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px; border-radius: 12px;
+    background: #070A10; border: 1px solid rgba(255,255,255,0.12);
+    margin-bottom: 14px;
+  }
+  .cmd-txt {
+    font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--lime);
+    overflow-x: auto; white-space: nowrap;
+  }
+  .copy-btn {
+    flex-shrink: 0; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+    background: rgba(255,255,255,0.1); color: #fff; border: none;
+    font-size: 11.5px; font-weight: 700; font-family: inherit;
+  }
+  .copy-btn:hover { background: var(--accent); }
+  .open-btn {
+    display: inline-flex; align-items: center; justify-content: center; width: 100%;
+    text-decoration: none; padding: 12px 18px; border-radius: 14px;
+    background: var(--accent); color: #FFFFFF; font-weight: 800; font-size: 14px;
+    transition: 0.15s ease;
+  }
+  .open-btn:hover { filter: brightness(1.08); }
+  .footer {
+    margin-top: 38px; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.6;
+  }
+  .footer a { color: var(--lime); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="logo-badge"><span class="dot"></span>RepoCut <span style="color:var(--muted);font-family:'JetBrains Mono',monospace;font-weight:500;">@repocut.hq</span></div>
+    <h1>Every Tool, <span>One Place.</span></h1>
+    <p class="tagline">Free GitHub repos, useful websites, and Windows apps from our videos — with one-line install commands ready to copy.</p>
+    <div class="socials">
+      <a class="soc" href="https://www.youtube.com/@Repocut" target="_blank" rel="noopener">YouTube @Repocut</a>
+      <a class="soc" href="https://www.tiktok.com/@repocut5" target="_blank" rel="noopener">TikTok @repocut5</a>
+      <a class="soc" href="https://www.instagram.com/repocut.hq" target="_blank" rel="noopener">Instagram @repocut.hq</a>
+    </div>
+  </div>
+
+  <div class="controls">
+    <input id="search" class="search" type="search" placeholder="Search tools, repos, or commands..." />
+    <div class="filters" id="filters">
+      <button class="fbtn active" data-f="all">All Tools</button>
+      <button class="fbtn" data-f="GitHub Repo">GitHub Repos</button>
+      <button class="fbtn" data-f="Useful Website">Useful Websites</button>
+      <button class="fbtn" data-f="Windows App">Windows Apps</button>
+    </div>
+  </div>
+
+  <div id="list" class="list"></div>
+
+  <div class="footer">
+    Built by RepoCut · Sponsorships &amp; tool submissions: <a href="mailto:repocut.hq@gmail.com">repocut.hq@gmail.com</a>
+  </div>
+</div>
+
+<script>
+let ALL_LINKS = [];
+let ACTIVE_FILTER = 'all';
+
+function pillarClass(p) {
+  if (p.includes('Repo')) return 'p-repo';
+  if (p.includes('Windows')) return 'p-win';
+  return 'p-web';
+}
+
+function render() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const list = document.getElementById('list');
+  const items = ALL_LINKS.filter(item => {
+    if (ACTIVE_FILTER !== 'all' && item.pillar !== ACTIVE_FILTER) return false;
+    if (!q) return true;
+    return [item.title, item.subtitle, item.pillar, item.command || ''].join(' ').toLowerCase().includes(q);
+  });
+
+  if (!items.length) {
+    list.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">No matching tools yet.</div>';
+    return;
+  }
+
+  list.innerHTML = items.map((item, i) => `
+    <div class="card">
+      <div class="card-top">
+        <span class="pillar ${pillarClass(item.pillar)}">${item.pillar}</span>
+        <span class="date">${item.addedDate || ''}</span>
+      </div>
+      <div class="title">${item.title}</div>
+      <div class="sub">${item.subtitle}</div>
+      ${item.command ? `
+        <div class="cmd-box">
+          <span class="cmd-txt">$ ${item.command}</span>
+          <button class="copy-btn" onclick="copyCmd(${i}, this)">Copy</button>
+        </div>` : ''}
+      <a class="open-btn" href="${item.url}" target="_blank" rel="noopener">Open ${item.title} →</a>
+    </div>
+  `).join('');
+  window._VISIBLE = items;
+}
+
+window.copyCmd = function(idx, btn) {
+  const cmd = window._VISIBLE[idx].command;
+  navigator.clipboard.writeText(cmd).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 1400);
+  });
+};
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('filters').addEventListener('click', e => {
+  if (!e.target.classList.contains('fbtn')) return;
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  ACTIVE_FILTER = e.target.dataset.f;
+  render();
+});
+
+fetch('links.json?v=' + Date.now())
+  .then(r => r.json())
+  .then(data => {
+    ALL_LINKS = (data.links || []).slice().reverse();
+    render();
+  });
+</script>
+</body>
+</html>
