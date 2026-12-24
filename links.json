@@ -33,6 +33,16 @@
       "command": null,
       "isAffiliate": false,
       "addedDate": "2026-12-24"
+    },
+    {
+      "id": "04-orca",
+      "pillar": "GitHub Repo",
+      "title": "stablyai/orca",
+      "subtitle": "Run a fleet of AI coding agents (Claude Code, Codex, Grok) in parallel using your existing subscriptions",
+      "url": "https://github.com/stablyai/orca",
+      "command": "git clone https://github.com/stablyai/orca",
+      "isAffiliate": false,
+      "addedDate": "2026-12-26"
     }
   ]
 }
