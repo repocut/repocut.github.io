@@ -53,6 +53,16 @@
       "command": "winget install Devolutions.UniGetUI",
       "isAffiliate": false,
       "addedDate": "2026-12-28"
+    },
+    {
+      "id": "06-ollama",
+      "pillar": "GitHub Repo",
+      "title": "ollama/ollama",
+      "subtitle": "Run DeepSeek, Qwen, Gemma & open models completely offline on your PC for free",
+      "url": "https://github.com/ollama/ollama",
+      "command": "ollama run deepseek-r1",
+      "isAffiliate": false,
+      "addedDate": "2026-12-29"
     }
   ]
 }
