@@ -63,6 +63,16 @@
       "command": "ollama run deepseek-r1",
       "isAffiliate": false,
       "addedDate": "2026-12-29"
+    },
+    {
+      "id": "07-firecrawl",
+      "pillar": "GitHub Repo",
+      "title": "firecrawl/firecrawl",
+      "subtitle": "Turn any messy website into clean AI-ready Markdown (95% fewer wasted tokens)",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "command": "git clone https://github.com/firecrawl/firecrawl",
+      "isAffiliate": false,
+      "addedDate": "2026-12-30"
     }
   ]
 }
