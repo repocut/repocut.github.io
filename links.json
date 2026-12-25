@@ -73,6 +73,26 @@
       "command": "git clone https://github.com/firecrawl/firecrawl",
       "isAffiliate": false,
       "addedDate": "2026-12-30"
+    },
+    {
+      "id": "08-openscreen",
+      "pillar": "GitHub Repo",
+      "title": "getopenscreen/openscreen",
+      "subtitle": "Free open-source Screen Studio alternative for Windows, Mac & Linux (auto-zoom, motion blur, no watermark)",
+      "url": "https://github.com/getopenscreen/openscreen",
+      "command": "git clone https://github.com/getopenscreen/openscreen",
+      "isAffiliate": false,
+      "addedDate": "2026-12-31"
+    },
+    {
+      "id": "09-browser-use",
+      "pillar": "GitHub Repo",
+      "title": "browser-use/browser-use",
+      "subtitle": "Free open-source framework (124k+ stars) letting AI agents read, click, type & submit web pages",
+      "url": "https://github.com/browser-use/browser-use",
+      "command": "pip install browser-use",
+      "isAffiliate": false,
+      "addedDate": "2027-01-02"
     }
   ]
 }
