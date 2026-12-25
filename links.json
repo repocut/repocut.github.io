@@ -43,6 +43,16 @@
       "command": "git clone https://github.com/stablyai/orca",
       "isAffiliate": false,
       "addedDate": "2026-12-26"
+    },
+    {
+      "id": "05-unigetui",
+      "pillar": "Windows App",
+      "title": "UniGetUI",
+      "subtitle": "Clean open-source Windows app store & updater for WinGet, Scoop, and Chocolatey",
+      "url": "https://github.com/Devolutions/UniGetUI",
+      "command": "winget install Devolutions.UniGetUI",
+      "isAffiliate": false,
+      "addedDate": "2026-12-28"
     }
   ]
 }
