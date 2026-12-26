@@ -48,7 +48,7 @@
       "id": "05-unigetui",
       "pillar": "Windows App",
       "title": "UniGetUI",
-      "subtitle": "Clean open-source Windows app store & updater for WinGet, Scoop, and Chocolatey",
+      "subtitle": "Clean open-source Windows app store & updater using official Windows sources",
       "url": "https://github.com/Devolutions/UniGetUI",
       "command": "winget install Devolutions.UniGetUI",
       "isAffiliate": false,
@@ -93,6 +93,16 @@
       "command": "pip install browser-use",
       "isAffiliate": false,
       "addedDate": "2027-01-02"
+    },
+    {
+      "id": "10-n8n",
+      "pillar": "GitHub Repo",
+      "title": "n8n-io/n8n",
+      "subtitle": "Self-hosted visual AI workflow automation with 400+ integrations (Zapier alternative)",
+      "url": "https://github.com/n8n-io/n8n",
+      "command": "docker run -p 5678:5678 n8nio/n8n",
+      "isAffiliate": false,
+      "addedDate": "2027-01-04"
     }
   ]
 }
