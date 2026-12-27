@@ -126,6 +126,16 @@
       "command": "docker run -p 5678:5678 n8nio/n8n",
       "isAffiliate": false,
       "addedDate": "2027-01-04"
+    },
+    {
+      "id": "11-excalidraw",
+      "pillar": "Useful Website",
+      "title": "Excalidraw",
+      "subtitle": "Free open-source hand-drawn whiteboard (138k+ stars, zero signup, live share & SVG export)",
+      "url": "https://excalidraw.com",
+      "command": null,
+      "isAffiliate": false,
+      "addedDate": "2027-01-05"
     }
   ]
 }
