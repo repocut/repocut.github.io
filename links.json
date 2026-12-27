@@ -3,6 +3,29 @@
   "handle": "@repocut.hq",
   "hubUrl": "https://repocut.github.io",
   "dmKeyword": "TOOL",
+  "newsletter": {
+    "title": "Friday Tool Digest (Free)",
+    "subtitle": "Get the 3 best free repos, AI workflows & Windows apps we tested each week. Zero spam.",
+    "providerUrl": "mailto:repocut.hq@gmail.com?subject=Subscribe%20to%20RepoCut%20Friday%20Digest&body=Please%20add%20me%20to%20the%20free%20Friday%20RepoCut%20tool%20digest!"
+  },
+  "hostingGuides": [
+    {
+      "badge": "CLOUD OPTION",
+      "title": "n8n Cloud (Zero Servers)",
+      "subtitle": "Love n8n from Ep 10 but don't want to manage Docker? Run workflows 24/7 in the cloud in 60 seconds.",
+      "url": "https://n8n.io/cloud/",
+      "cta": "Try n8n Cloud →",
+      "disclosure": "Replace with your n8n affiliate ?ref= URL once approved"
+    },
+    {
+      "badge": "SELF-HOST 24/7",
+      "title": "Self-Host VPS Starter",
+      "subtitle": "Run n8n, Ollama, Firecrawl & browser-use nonstop on your own $4-$6/mo Linux server instead of paying per-task fees.",
+      "url": "https://www.hostinger.com/vps-hosting",
+      "cta": "View VPS Plans →",
+      "disclosure": "Replace with your Hostinger / DigitalOcean affiliate URL once approved"
+    }
+  ],
   "links": [
     {
       "id": "01-impeccable",
