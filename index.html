@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>RepoCut — Free Repos, Websites &amp; Windows Apps</title>
 <meta name="description" content="Every trending GitHub repo, free website, and Windows app featured by RepoCut — organized with one-line install commands." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080B12'/%3E%3Crect x='14' y='14' width='36' height='36' rx='10' fill='%23E63919'/%3E%3Cpath d='M26 24h10a7 7 0 0 1 0 14h-4l6 8h-7l-5-8v8h-6V24h6zm0 9h9a2 2 0 0 0 0-4h-9v4z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+<meta property="og:title" content="RepoCut — Every Free Tool, One Place" />
+<meta property="og:description" content="Free GitHub repos, self-hosted AI stacks, useful websites, and Windows apps with one-line commands ready to copy." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://repocut.github.io" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="RepoCut — Every Free Tool, One Place" />
+<meta name="twitter:description" content="Free GitHub repos, self-hosted AI stacks, useful websites, and Windows apps with one-line commands ready to copy." />
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
   :root {
@@ -64,11 +72,48 @@
   .nl-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--lime); letter-spacing: 0.06em; margin-bottom: 6px; }
   .nl-title { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
   .nl-sub { font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+  .nl-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .nl-btn {
     text-decoration: none; flex-shrink: 0; padding: 12px 22px; border-radius: 14px;
     background: var(--lime); color: #080B12; font-weight: 900; font-size: 14px; transition: 0.15s ease;
   }
   .nl-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .nl-copy {
+    cursor: pointer; flex-shrink: 0; padding: 12px 16px; border-radius: 14px;
+    background: rgba(255,255,255,0.08); color: #fff; font-weight: 800; font-size: 13px;
+    border: 1px solid rgba(255,255,255,0.18); font-family: inherit; transition: 0.15s ease;
+  }
+  .nl-copy:hover { border-color: var(--lime); color: var(--lime); }
+
+  /* Featured Free Stack Card */
+  .stack-card {
+    background: linear-gradient(135deg, rgba(230,57,25,0.14), rgba(16,21,33,0.96));
+    border: 1.5px solid rgba(230,57,25,0.52); border-radius: 22px;
+    padding: 22px; margin-bottom: 22px;
+  }
+  .stack-badge {
+    display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    color: #FFB3A5; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
+    background: rgba(230,57,25,0.2); border: 1px solid rgba(230,57,25,0.45); margin-bottom: 10px;
+  }
+  .stack-title { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .stack-sub { font-size: 13.5px; color: var(--muted); line-height: 1.45; margin-bottom: 14px; }
+  .port-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .port-chip {
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 11px; border-radius: 10px; background: rgba(7,10,16,0.9);
+    border: 1px solid rgba(255,255,255,0.14); color: #fff; font-size: 12px; font-weight: 700;
+    transition: 0.15s ease;
+  }
+  .port-chip span { font-family: 'JetBrains Mono', monospace; color: var(--lime); font-size: 11.5px; }
+  .port-chip:hover { border-color: var(--lime); transform: translateY(-1px); }
+  .stack-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stack-dl {
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+    padding: 12px 20px; border-radius: 14px; background: var(--accent); color: #fff;
+    font-weight: 900; font-size: 14px; transition: 0.15s ease;
+  }
+  .stack-dl:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
   /* Hosting / Self-Host 24/7 section */
   .section-title {
@@ -160,6 +205,7 @@
   </div>
 
   <div id="nl-slot"></div>
+  <div id="stack-slot"></div>
   <div id="host-slot"></div>
 
   <div class="section-title">// Featured Tools Directory</div>
@@ -200,9 +246,41 @@ function renderNewsletter(nl) {
         <div class="nl-title">${nl.title}</div>
         <div class="nl-sub">${nl.subtitle}</div>
       </div>
-      <a class="nl-btn" href="${nl.providerUrl}">Join Free →</a>
+      <div class="nl-actions">
+        <a class="nl-btn" href="${nl.providerUrl}">Join Free →</a>
+        <button class="nl-copy" type="button" onclick="copyText('repocut.hq@gmail.com', this, 'Copy Email')">Copy Email</button>
+      </div>
     </div>`;
 }
+
+function renderFeaturedStack(stack) {
+  if (!stack) return;
+  window._STACK_CMD = stack.command || '';
+  document.getElementById('stack-slot').innerHTML = `
+    <div class="stack-card">
+      <span class="stack-badge">${stack.badge}</span>
+      <div class="stack-title">${stack.title}</div>
+      <div class="stack-sub">${stack.subtitle}</div>
+      <div class="port-row">
+        ${(stack.ports || []).map(p => `<a class="port-chip" href="${p.url}" target="_blank" rel="noopener">${p.name} <span>${p.port}</span></a>`).join('')}
+      </div>
+      ${stack.command ? `
+        <div class="cmd-box">
+          <span class="cmd-txt">$ ${stack.command}</span>
+          <button class="copy-btn" type="button" onclick="copyText(window._STACK_CMD, this, 'Copy')">Copy</button>
+        </div>` : ''}
+      <div class="stack-actions">
+        <a class="stack-dl" href="${stack.composeUrl}" download="docker-compose.yml">Download docker-compose.yml ↓</a>
+      </div>
+    </div>`;
+}
+
+window.copyText = function(txt, btn, resetLabel) {
+  navigator.clipboard.writeText(txt).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = resetLabel, 1500);
+  });
+};
 
 function renderHosting(items) {
   if (!items || !items.length) return;
@@ -274,6 +352,7 @@ fetch('links.json?v=' + Date.now())
   .then(r => r.json())
   .then(data => {
     renderNewsletter(data.newsletter);
+    renderFeaturedStack(data.featuredStack);
     renderHosting(data.hostingGuides);
     ALL_LINKS = (data.links || []).slice().reverse();
     render();
