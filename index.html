@@ -15,7 +15,6 @@
     --muted: rgba(255,255,255,0.68);
     --accent: #E63919;
     --lime: #B7F34A;
-    --paper: #F3F0E8;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -23,14 +22,17 @@
     background:
       radial-gradient(760px 520px at 85% 0%, rgba(230,57,25,0.22), transparent 62%),
       radial-gradient(720px 500px at 12% 22%, rgba(183,243,74,0.12), transparent 60%),
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
       var(--bg);
+    background-size: auto, auto, 48px 48px, 48px 48px, auto;
     color: var(--text);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     padding: 36px 18px 64px;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 680px; margin: 0 auto; }
-  .header { text-align: center; margin-bottom: 28px; }
+  .wrap { max-width: 700px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 26px; }
   .logo-badge {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 10px 22px; border-radius: 999px;
@@ -38,23 +40,61 @@
     font-weight: 900; font-size: 16px; letter-spacing: 0.01em; margin-bottom: 18px;
   }
   .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
-  h1 {
-    font-size: clamp(32px, 7vw, 48px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.02;
-    margin-bottom: 10px;
-  }
+  h1 { font-size: clamp(32px, 7vw, 48px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.02; margin-bottom: 10px; }
   h1 span { color: var(--lime); }
-  .tagline { color: var(--muted); font-size: 15px; line-height: 1.45; max-width: 480px; margin: 0 auto 20px; }
-  .socials {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px;
-  }
+  .tagline { color: var(--muted); font-size: 15px; line-height: 1.45; max-width: 500px; margin: 0 auto 20px; }
+  .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
   .soc {
-    text-decoration: none; color: var(--text);
-    padding: 9px 16px; border-radius: 999px;
+    text-decoration: none; color: var(--text); padding: 9px 16px; border-radius: 999px;
     background: rgba(255,255,255,0.07); border: 1px solid var(--border);
     font-size: 13px; font-weight: 700; transition: 0.16s ease;
   }
   .soc:hover { border-color: var(--lime); color: var(--lime); transform: translateY(-1px); }
-  .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+  .soc.sponsor { border-color: rgba(230,57,25,0.6); background: rgba(230,57,25,0.14); color: #FFB3A5; }
+  .soc.sponsor:hover { background: var(--accent); color: #fff; }
+
+  /* Newsletter Box */
+  .newsletter {
+    background: linear-gradient(135deg, rgba(183,243,74,0.11), rgba(16,21,33,0.96));
+    border: 1.5px solid rgba(183,243,74,0.42); border-radius: 22px;
+    padding: 20px 22px; margin-bottom: 22px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .nl-text { flex: 1 1 280px; }
+  .nl-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--lime); letter-spacing: 0.06em; margin-bottom: 6px; }
+  .nl-title { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
+  .nl-sub { font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+  .nl-btn {
+    text-decoration: none; flex-shrink: 0; padding: 12px 22px; border-radius: 14px;
+    background: var(--lime); color: #080B12; font-weight: 900; font-size: 14px; transition: 0.15s ease;
+  }
+  .nl-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+  /* Hosting / Self-Host 24/7 section */
+  .section-title {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.08em; color: var(--lime); text-transform: uppercase; margin: 24px 0 12px;
+  }
+  .host-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .host-card {
+    background: rgba(16,21,33,0.92); border: 1.5px solid rgba(255,255,255,0.14); border-radius: 20px;
+    padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .host-badge {
+    display: inline-block; align-self: flex-start;
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #DCE4F5;
+  }
+  .host-title { font-size: 17px; font-weight: 800; margin-top: 8px; margin-bottom: 4px; }
+  .host-sub { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .host-btn {
+    text-decoration: none; display: inline-flex; justify-content: center;
+    padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,0.1);
+    color: #fff; font-weight: 800; font-size: 13px; border: 1px solid rgba(255,255,255,0.16);
+  }
+  .host-btn:hover { background: var(--lime); color: #080B12; border-color: var(--lime); }
+
+  .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
   .search {
     width: 100%; padding: 14px 18px; border-radius: 16px;
     background: var(--card); border: 1.5px solid var(--border); color: var(--text);
@@ -77,8 +117,7 @@
   .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
   .pillar {
     font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
-    letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 5px 12px; border-radius: 999px;
+    letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px;
   }
   .p-repo { background: rgba(183,243,74,0.14); color: var(--lime); border: 1px solid rgba(183,243,74,0.4); }
   .p-win { background: rgba(230,57,25,0.16); color: #FF8A75; border: 1px solid rgba(230,57,25,0.45); }
@@ -88,30 +127,21 @@
   .sub { font-size: 14px; color: var(--muted); line-height: 1.45; margin-bottom: 14px; }
   .cmd-box {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 10px 14px; border-radius: 12px;
-    background: #070A10; border: 1px solid rgba(255,255,255,0.12);
-    margin-bottom: 14px;
+    padding: 10px 14px; border-radius: 12px; background: #070A10; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 14px;
   }
-  .cmd-txt {
-    font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--lime);
-    overflow-x: auto; white-space: nowrap;
-  }
+  .cmd-txt { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--lime); overflow-x: auto; white-space: nowrap; }
   .copy-btn {
     flex-shrink: 0; padding: 6px 12px; border-radius: 8px; cursor: pointer;
-    background: rgba(255,255,255,0.1); color: #fff; border: none;
-    font-size: 11.5px; font-weight: 700; font-family: inherit;
+    background: rgba(255,255,255,0.1); color: #fff; border: none; font-size: 11.5px; font-weight: 700; font-family: inherit;
   }
   .copy-btn:hover { background: var(--accent); }
   .open-btn {
     display: inline-flex; align-items: center; justify-content: center; width: 100%;
     text-decoration: none; padding: 12px 18px; border-radius: 14px;
-    background: var(--accent); color: #FFFFFF; font-weight: 800; font-size: 14px;
-    transition: 0.15s ease;
+    background: var(--accent); color: #FFFFFF; font-weight: 800; font-size: 14px; transition: 0.15s ease;
   }
   .open-btn:hover { filter: brightness(1.08); }
-  .footer {
-    margin-top: 38px; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.6;
-  }
+  .footer { margin-top: 38px; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
   .footer a { color: var(--lime); text-decoration: none; }
 </style>
 </head>
@@ -120,14 +150,19 @@
   <div class="header">
     <div class="logo-badge"><span class="dot"></span>RepoCut <span style="color:var(--muted);font-family:'JetBrains Mono',monospace;font-weight:500;">@repocut.hq</span></div>
     <h1>Every Tool, <span>One Place.</span></h1>
-    <p class="tagline">Free GitHub repos, useful websites, and Windows apps from our videos — with one-line install commands ready to copy.</p>
+    <p class="tagline">Free GitHub repos, useful websites, and Windows apps from our videos, with one-line install commands ready to copy.</p>
     <div class="socials">
       <a class="soc" href="https://www.youtube.com/@Repocut" target="_blank" rel="noopener">YouTube @Repocut</a>
       <a class="soc" href="https://www.tiktok.com/@repocut5" target="_blank" rel="noopener">TikTok @repocut5</a>
       <a class="soc" href="https://www.instagram.com/repocut.hq" target="_blank" rel="noopener">Instagram @repocut.hq</a>
+      <a class="soc sponsor" href="sponsor.html">Partner With Us →</a>
     </div>
   </div>
 
+  <div id="nl-slot"></div>
+  <div id="host-slot"></div>
+
+  <div class="section-title">// Featured Tools Directory</div>
   <div class="controls">
     <input id="search" class="search" type="search" placeholder="Search tools, repos, or commands..." />
     <div class="filters" id="filters">
@@ -141,7 +176,8 @@
   <div id="list" class="list"></div>
 
   <div class="footer">
-    Built by RepoCut · Sponsorships &amp; tool submissions: <a href="mailto:repocut.hq@gmail.com">repocut.hq@gmail.com</a>
+    Built by RepoCut · Some cloud/hosting links may support the channel at no extra cost to you.<br>
+    Sponsorships &amp; tool submissions: <a href="sponsor.html">Media Kit</a> · <a href="mailto:repocut.hq@gmail.com">repocut.hq@gmail.com</a>
   </div>
 </div>
 
@@ -155,6 +191,37 @@ function pillarClass(p) {
   return 'p-web';
 }
 
+function renderNewsletter(nl) {
+  if (!nl) return;
+  document.getElementById('nl-slot').innerHTML = `
+    <div class="newsletter">
+      <div class="nl-text">
+        <div class="nl-kicker">WEEKLY EMAIL · FREE</div>
+        <div class="nl-title">${nl.title}</div>
+        <div class="nl-sub">${nl.subtitle}</div>
+      </div>
+      <a class="nl-btn" href="${nl.providerUrl}">Join Free →</a>
+    </div>`;
+}
+
+function renderHosting(items) {
+  if (!items || !items.length) return;
+  document.getElementById('host-slot').innerHTML = `
+    <div class="section-title">// Run These Tools 24/7 (Optional Cloud &amp; Hosting)</div>
+    <div class="host-grid">
+      ${items.map(h => `
+        <div class="host-card">
+          <div>
+            <span class="host-badge">${h.badge}</span>
+            <div class="host-title">${h.title}</div>
+            <div class="host-sub">${h.subtitle}</div>
+          </div>
+          <a class="host-btn" href="${h.url}" target="_blank" rel="noopener">${h.cta}</a>
+        </div>
+      `).join('')}
+    </div>`;
+}
+
 function render() {
   const q = document.getElementById('search').value.trim().toLowerCase();
   const list = document.getElementById('list');
@@ -163,12 +230,10 @@ function render() {
     if (!q) return true;
     return [item.title, item.subtitle, item.pillar, item.command || ''].join(' ').toLowerCase().includes(q);
   });
-
   if (!items.length) {
     list.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">No matching tools yet.</div>';
     return;
   }
-
   list.innerHTML = items.map((item, i) => `
     <div class="card">
       <div class="card-top">
@@ -208,6 +273,8 @@ document.getElementById('filters').addEventListener('click', e => {
 fetch('links.json?v=' + Date.now())
   .then(r => r.json())
   .then(data => {
+    renderNewsletter(data.newsletter);
+    renderHosting(data.hostingGuides);
     ALL_LINKS = (data.links || []).slice().reverse();
     render();
   });
