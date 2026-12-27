@@ -171,6 +171,16 @@
       "command": "docker run -d -p 8080:8080 searxng/searxng:latest",
       "isAffiliate": false,
       "addedDate": "2027-01-03"
+    },
+    {
+      "id": "12-stirling-pdf",
+      "pillar": "GitHub Repo",
+      "title": "Stirling-Tools/Stirling-PDF",
+      "subtitle": "Self-host 50+ free PDF tools locally in Docker (merge, split, OCR, redact, sign - zero cloud uploads)",
+      "url": "https://github.com/Stirling-Tools/Stirling-PDF",
+      "command": "docker run -p 8080:8080 docker.stirlingpdf.com/stirlingtools/stirling-pdf",
+      "isAffiliate": false,
+      "addedDate": "2027-01-06"
     }
   ]
 }
