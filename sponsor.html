@@ -4,6 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Partner With RepoCut — Media Kit &amp; Sponsorships</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080B12'/%3E%3Crect x='14' y='14' width='36' height='36' rx='10' fill='%23E63919'/%3E%3Cpath d='M26 24h10a7 7 0 0 1 0 14h-4l6 8h-7l-5-8v8h-6V24h6zm0 9h9a2 2 0 0 0 0-4h-9v4z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+<meta property="og:title" content="Partner With RepoCut — Media Kit & Sponsorships" />
+<meta property="og:description" content="Put your developer or AI tool in front of builders on YouTube Shorts, Instagram Reels, TikTok, and repocut.github.io. First 5 brands launch rates from $29." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://repocut.github.io/sponsor.html" />
+<meta name="twitter:card" content="summary_large_image" />
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
   :root {
@@ -53,11 +59,18 @@
   }
   .cta h2 { margin-top: 0; }
   .cta p { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+  .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .btn {
     display: inline-block; padding: 14px 30px; border-radius: 999px;
     background: var(--accent); color: #fff; text-decoration: none; font-weight: 900; font-size: 15px;
   }
   .btn:hover { filter: brightness(1.08); }
+  .btn-copy {
+    cursor: pointer; padding: 14px 24px; border-radius: 999px;
+    background: rgba(255,255,255,0.09); color: #fff; border: 1.5px solid rgba(255,255,255,0.22);
+    font-weight: 800; font-size: 14px; font-family: inherit;
+  }
+  .btn-copy:hover { border-color: var(--lime); color: var(--lime); }
   .foot { margin-top: 34px; text-align: center; color: var(--muted); font-size: 13px; }
   .foot a { color: var(--lime); text-decoration: none; }
 </style>
@@ -114,7 +127,10 @@
   <div class="cta">
     <h2>Launch With RepoCut</h2>
     <p>Send your product URL, key use case, and target launch date. Fast turnaround (48–72h) and honest, dev-friendly storytelling only.</p>
-    <a class="btn" href="mailto:repocut.hq@gmail.com?subject=RepoCut%20Sponsorship%20Inquiry">Email repocut.hq@gmail.com →</a>
+    <div class="btn-row">
+      <a class="btn" href="mailto:repocut.hq@gmail.com?subject=RepoCut%20Sponsorship%20Inquiry">Email repocut.hq@gmail.com →</a>
+      <button class="btn-copy" type="button" onclick="navigator.clipboard.writeText('repocut.hq@gmail.com').then(()=>{this.textContent='Copied email!';setTimeout(()=>this.textContent='Copy repocut.hq@gmail.com',1500);})">Copy repocut.hq@gmail.com</button>
+    </div>
   </div>
 
   <div class="foot">
