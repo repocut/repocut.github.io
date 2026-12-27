@@ -15,7 +15,7 @@
       "subtitle": "Love n8n from Ep 10 but don't want to manage Docker? Run workflows 24/7 in the cloud in 60 seconds.",
       "url": "https://n8n.io/cloud/",
       "cta": "Try n8n Cloud →",
-      "disclosure": "Replace with your n8n affiliate ?ref= URL once approved"
+      "disclosure": "Optional hosting link"
     },
     {
       "badge": "SELF-HOST 24/7",
@@ -23,9 +23,24 @@
       "subtitle": "Run n8n, Ollama, Firecrawl & browser-use nonstop on your own $4-$6/mo Linux server instead of paying per-task fees.",
       "url": "https://www.hostinger.com/vps-hosting",
       "cta": "View VPS Plans →",
-      "disclosure": "Replace with your Hostinger / DigitalOcean affiliate URL once approved"
+      "disclosure": "Optional hosting link"
     }
   ],
+  "featuredStack": {
+    "badge": "FREE 6-REPO STACK · 1 COMMAND",
+    "title": "Local AI Research Agent",
+    "subtitle": "Run Ollama, Open WebUI, SearXNG, Firecrawl (official GHCR images), and n8n together on one private Docker network.",
+    "composeUrl": "https://repocut.github.io/stacks/local-ai-research-agent/docker-compose.yml",
+    "command": "curl -LO https://repocut.github.io/stacks/local-ai-research-agent/docker-compose.yml && docker compose up -d",
+    "ports": [
+      { "name": "Ollama", "port": ":11434", "url": "https://github.com/ollama/ollama" },
+      { "name": "Open WebUI", "port": ":3000", "url": "https://github.com/open-webui/open-webui" },
+      { "name": "SearXNG", "port": ":8080", "url": "https://github.com/searxng/searxng" },
+      { "name": "Firecrawl", "port": ":3002", "url": "https://github.com/firecrawl/firecrawl" },
+      { "name": "n8n", "port": ":5678", "url": "https://github.com/n8n-io/n8n" },
+      { "name": "Docker", "port": "engine", "url": "https://www.docker.com" }
+    ]
+  },
   "links": [
     {
       "id": "01-impeccable",
@@ -136,6 +151,26 @@
       "command": null,
       "isAffiliate": false,
       "addedDate": "2027-01-05"
+    },
+    {
+      "id": "stack-open-webui",
+      "pillar": "GitHub Repo",
+      "title": "open-webui/open-webui",
+      "subtitle": "Self-hosted ChatGPT-style interface connected directly to your local Ollama models (:3000)",
+      "url": "https://github.com/open-webui/open-webui",
+      "command": "docker run -d -p 3000:8080 ghcr.io/open-webui/open-webui:main",
+      "isAffiliate": false,
+      "addedDate": "2027-01-03"
+    },
+    {
+      "id": "stack-searxng",
+      "pillar": "GitHub Repo",
+      "title": "searxng/searxng",
+      "subtitle": "Free privacy-respecting metasearch engine with local JSON API for AI research agents (:8080)",
+      "url": "https://github.com/searxng/searxng",
+      "command": "docker run -d -p 8080:8080 searxng/searxng:latest",
+      "isAffiliate": false,
+      "addedDate": "2027-01-03"
     }
   ]
 }
