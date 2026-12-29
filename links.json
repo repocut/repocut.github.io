@@ -181,6 +181,16 @@
       "command": "docker run -p 8080:8080 docker.stirlingpdf.com/stirlingtools/stirling-pdf",
       "isAffiliate": false,
       "addedDate": "2027-01-06"
+    },
+    {
+      "id": "13-immich",
+      "pillar": "GitHub Repo",
+      "title": "immich-app/immich",
+      "subtitle": "Free open-source self-hosted Google Photos & iCloud alternative (125k stars, auto mobile backup, offline AI search, RAW quality)",
+      "url": "https://github.com/immich-app/immich",
+      "command": "docker compose up -d",
+      "isAffiliate": false,
+      "addedDate": "2027-01-08"
     }
   ]
 }
