@@ -191,6 +191,16 @@
       "command": "docker compose up -d",
       "isAffiliate": false,
       "addedDate": "2027-01-08"
+    },
+    {
+      "id": "14-rustdesk",
+      "pillar": "GitHub Repo",
+      "title": "rustdesk/rustdesk",
+      "subtitle": "Free open-source TeamViewer alternative (138k stars, 60 FPS E2E encrypted remote desktop + optional self-hosted relay)",
+      "url": "https://github.com/rustdesk/rustdesk",
+      "command": "winget install RustDesk.RustDesk",
+      "isAffiliate": false,
+      "addedDate": "2027-01-09"
     }
   ]
 }
