@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2027 RepoCut Self-Hosted Starter Kit + Docker Cheat Sheet</title>
+<meta name="description" content="Free one-command installs, Docker Compose cheat sheet, Local AI Research Agent port map, and security checklist." />
+<meta property="og:title" content="2027 RepoCut Self-Hosted Starter Kit + Docker Cheat Sheet" />
+<meta property="og:description" content="Free starter kit from RepoCut: 1-command installs, Docker Compose cheat sheet, and 6-repo Local AI port map." />
+<meta property="og:image" content="https://repocut.github.io/assets/og-hub.png" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+  :root { --bg:#080B12; --card:#101521; --border:rgba(255,255,255,0.14); --text:#fff; --muted:rgba(255,255,255,0.72); --lime:#B7F34A; --accent:#E63919; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; padding:36px 18px 64px; line-height:1.5; }
+  .wrap { max-width:760px; margin:0 auto; }
+  .back { display:inline-block; color:var(--lime); text-decoration:none; font-family:'JetBrains Mono',monospace; font-size:13px; margin-bottom:20px; }
+  .pill { display:inline-block; padding:6px 14px; border-radius:999px; background:rgba(183,243,74,0.14); border:1.5px solid var(--lime); color:var(--lime); font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:700; margin-bottom:14px; }
+  h1 { font-size:clamp(30px,6vw,44px); font-weight:900; letter-spacing:-0.03em; line-height:1.06; margin-bottom:10px; }
+  .lead { color:var(--muted); margin-bottom:20px; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px; }
+  .btn { text-decoration:none; display:inline-flex; align-items:center; padding:12px 20px; border-radius:12px; font-weight:800; font-size:14px; border:none; cursor:pointer; font-family:inherit; }
+  .btn-primary { background:var(--lime); color:#080B12; }
+  .btn-ghost { background:rgba(255,255,255,0.09); color:#fff; border:1px solid var(--border); }
+  .card { background:var(--card); border:1.5px solid var(--border); border-radius:20px; padding:22px; margin-bottom:18px; }
+  h2 { font-size:19px; font-weight:800; color:var(--lime); margin-bottom:12px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid rgba(255,255,255,0.08); vertical-align:top; }
+  th { color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; }
+  code { font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--lime); background:#070A10; padding:3px 7px; border-radius:6px; }
+  pre { background:#070A10; border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:14px; overflow-x:auto; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#DCFCA8; }
+  ul { padding-left:20px; color:var(--muted); }
+  li { margin-bottom:8px; }
+  @media print { body { background:#fff; color:#111; } .card { background:#fff; border-color:#ccc; } code, pre { background:#f4f4f4; color:#111; } .actions, .back { display:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Back to RepoCut Tool Hub</a>
+  <div class="pill">FREE LEAD MAGNET · 2027 EDITION</div>
+  <h1>RepoCut Self-Hosted Starter Kit<br>&amp; Docker Cheat Sheet</h1>
+  <p class="lead">Everything you need to replace paid cloud subscriptions on your PC or a $4–$6/mo Linux VPS.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="downloads/2027-repocut-self-hosted-starter-kit.md" download>Download Markdown (.md) ↓</a>
+    <button class="btn btn-ghost" type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="card">
+    <h2>1. One-Command Installs</h2>
+    <table>
+      <thead><tr><th>Tool</th><th>Replaces</th><th>Command</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Ollama</strong></td><td>Paid AI chat limits</td><td><code>ollama run deepseek-r1</code></td></tr>
+        <tr><td><strong>n8n</strong></td><td>Zapier / Make</td><td><code>docker run -p 5678:5678 n8nio/n8n</code></td></tr>
+        <tr><td><strong>Firecrawl</strong></td><td>Cloud scrapers</td><td><code>git clone https://github.com/firecrawl/firecrawl</code></td></tr>
+        <tr><td><strong>Stirling-PDF</strong></td><td>Adobe Acrobat Pro</td><td><code>docker run -p 8080:8080 docker.stirlingpdf.com/stirlingtools/stirling-pdf</code></td></tr>
+        <tr><td><strong>Immich</strong></td><td>Google Photos / iCloud+</td><td><code>docker compose up -d</code></td></tr>
+        <tr><td><strong>RustDesk</strong></td><td>TeamViewer</td><td><code>winget install RustDesk.RustDesk</code></td></tr>
+        <tr><td><strong>Upscayl</strong></td><td>Cloud AI upscalers</td><td><code>winget install Upscayl.Upscayl</code></td></tr>
+        <tr><td><strong>LocalSend</strong></td><td>AirDrop (Cross-OS)</td><td><code>winget install -e --id LocalSend.LocalSend</code></td></tr>
+        <tr><td><strong>UniGetUI</strong></td><td>Manual app updates</td><td><code>winget install Devolutions.UniGetUI</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>2. Docker Compose Cheat Sheet</h2>
+    <pre>docker compose up -d                 # Start stack in background
+docker compose logs -f               # Follow live logs
+docker compose pull &amp;&amp; docker compose up -d   # Update safely
+docker compose down                  # Stop (keeps volumes)
+docker compose ps                    # Check status &amp; ports
+docker system df                     # Inspect disk usage</pre>
+  </div>
+
+  <div class="card">
+    <h2>3. Local AI Research Agent Port Map</h2>
+    <ul>
+      <li><code>:11434</code> — Ollama (local LLMs: DeepSeek, Qwen, Gemma)</li>
+      <li><code>:3000</code> — Open WebUI (private ChatGPT-style UI)</li>
+      <li><code>:8080</code> — SearXNG (privacy metasearch + JSON API)</li>
+      <li><code>:3002</code> — Firecrawl (clean Markdown scraper)</li>
+      <li><code>:5678</code> — n8n (visual workflow &amp; agent engine)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>4. Security &amp; Self-Hosting Checklist</h2>
+    <ul>
+      <li>Never expose database/admin ports publicly — use Caddy, Nginx Proxy Manager, or Cloudflare Tunnel.</li>
+      <li>Keep API keys and passwords strictly in <code>.env</code> (never commit secrets).</li>
+      <li>Enable <code>ufw</code> on any VPS (allow only SSH, <code>80</code>, and <code>443</code>).</li>
+      <li>Use SSH keys and schedule automatic backups for <code>Immich</code>, <code>n8n</code>, and <code>Memos</code> volumes.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
