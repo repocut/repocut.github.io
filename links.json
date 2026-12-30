@@ -218,6 +218,16 @@
       "command": "winget install RustDesk.RustDesk",
       "isAffiliate": false,
       "addedDate": "2027-01-09"
+    },
+    {
+      "id": "15-upscayl",
+      "pillar": "GitHub Repo",
+      "title": "upscayl/upscayl",
+      "subtitle": "Free open-source offline AI 4x image upscaler (55.3k stars, 6 local models, batch folder mode, zero watermarks)",
+      "url": "https://github.com/upscayl/upscayl",
+      "command": "winget install Upscayl.Upscayl",
+      "isAffiliate": false,
+      "addedDate": "2027-01-11"
     }
   ]
 }
