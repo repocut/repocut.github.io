@@ -3,10 +3,16 @@
   "handle": "@repocut.hq",
   "hubUrl": "https://repocut.github.io",
   "dmKeyword": "TOOL",
+  "analytics": {
+    "goatcounterSite": "",
+    "cloudflareToken": ""
+  },
   "newsletter": {
-    "title": "Friday Tool Digest (Free)",
-    "subtitle": "Get the 3 best free repos, AI workflows & Windows apps we tested each week. Zero spam.",
-    "providerUrl": "mailto:repocut.hq@gmail.com?subject=Subscribe%20to%20RepoCut%20Friday%20Digest&body=Please%20add%20me%20to%20the%20free%20Friday%20RepoCut%20tool%20digest!"
+    "title": "2027 Self-Hosted Starter Kit + Weekly Digest (Free)",
+    "subtitle": "Get our Docker Compose Cheat Sheet + the 3 best free repos we tested each week. Zero spam.",
+    "leadMagnetUrl": "starter-kit.html",
+    "formAction": "",
+    "fallbackEmail": "repocut.hq@gmail.com"
   },
   "hostingGuides": [
     {
@@ -15,14 +21,25 @@
       "subtitle": "Love n8n from Ep 10 but don't want to manage Docker? Run workflows 24/7 in the cloud in 60 seconds.",
       "url": "https://n8n.io/cloud/",
       "cta": "Try n8n Cloud →",
+      "isAffiliate": false,
       "disclosure": "Optional hosting link"
     },
     {
       "badge": "SELF-HOST 24/7",
-      "title": "Self-Host VPS Starter",
-      "subtitle": "Run n8n, Ollama, Firecrawl & browser-use nonstop on your own $4-$6/mo Linux server instead of paying per-task fees.",
+      "title": "Hostinger VPS Starter",
+      "subtitle": "Run n8n, Ollama, Firecrawl & RustDesk nonstop on your own $4-$6/mo Linux VPS instead of paying per-task fees.",
       "url": "https://www.hostinger.com/vps-hosting",
       "cta": "View VPS Plans →",
+      "isAffiliate": false,
+      "disclosure": "Optional hosting link"
+    },
+    {
+      "badge": "DEV CLOUD CREDIT",
+      "title": "DigitalOcean Droplets",
+      "subtitle": "One-click Docker droplets with global regions for self-hosting Stirling-PDF, Immich & AI agent stacks.",
+      "url": "https://www.digitalocean.com/products/droplets",
+      "cta": "Explore Droplets →",
+      "isAffiliate": false,
       "disclosure": "Optional hosting link"
     }
   ],
