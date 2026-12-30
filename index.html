@@ -10,9 +10,13 @@
 <meta property="og:description" content="Free GitHub repos, self-hosted AI stacks, useful websites, and Windows apps with one-line commands ready to copy." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://repocut.github.io" />
+<meta property="og:image" content="https://repocut.github.io/assets/og-hub.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="RepoCut — Every Free Tool, One Place" />
 <meta name="twitter:description" content="Free GitHub repos, self-hosted AI stacks, useful websites, and Windows apps with one-line commands ready to copy." />
+<meta name="twitter:image" content="https://repocut.github.io/assets/og-hub.png" />
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
   :root {
@@ -25,6 +29,7 @@
     --lime: #B7F34A;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
     min-height: 100vh;
     background:
@@ -36,127 +41,143 @@
     background-size: auto, auto, 48px 48px, 48px 48px, auto;
     color: var(--text);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    padding: 36px 18px 64px;
+    padding: 32px 18px 64px;
     -webkit-font-smoothing: antialiased;
   }
   .wrap { max-width: 700px; margin: 0 auto; }
-  .header { text-align: center; margin-bottom: 26px; }
+  .header { text-align: center; margin-bottom: 22px; }
   .logo-badge {
     display: inline-flex; align-items: center; gap: 10px;
-    padding: 10px 22px; border-radius: 999px;
+    padding: 9px 20px; border-radius: 999px;
     background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.16);
-    font-weight: 900; font-size: 16px; letter-spacing: 0.01em; margin-bottom: 18px;
+    font-weight: 900; font-size: 15px; letter-spacing: 0.01em; margin-bottom: 14px;
   }
   .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
-  h1 { font-size: clamp(32px, 7vw, 48px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.02; margin-bottom: 10px; }
+  h1 { font-size: clamp(30px, 7vw, 48px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.02; margin-bottom: 8px; }
   h1 span { color: var(--lime); }
-  .tagline { color: var(--muted); font-size: 15px; line-height: 1.45; max-width: 500px; margin: 0 auto 20px; }
-  .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+  .tagline { color: var(--muted); font-size: 14.5px; line-height: 1.45; max-width: 500px; margin: 0 auto 16px; }
+  .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px; }
   .soc {
-    text-decoration: none; color: var(--text); padding: 9px 16px; border-radius: 999px;
+    text-decoration: none; color: var(--text); padding: 8px 14px; border-radius: 999px;
     background: rgba(255,255,255,0.07); border: 1px solid var(--border);
-    font-size: 13px; font-weight: 700; transition: 0.16s ease;
+    font-size: 12.5px; font-weight: 700; transition: 0.16s ease;
   }
   .soc:hover { border-color: var(--lime); color: var(--lime); transform: translateY(-1px); }
   .soc.sponsor { border-color: rgba(230,57,25,0.6); background: rgba(230,57,25,0.14); color: #FFB3A5; }
   .soc.sponsor:hover { background: var(--accent); color: #fff; }
 
-  /* Newsletter Box */
+  /* Deep-link Spotlight Card (Above the Fold) */
+  .spotlight {
+    background: linear-gradient(145deg, rgba(183,243,74,0.16), rgba(16,21,33,0.98) 55%);
+    border: 2px solid var(--lime); border-radius: 24px;
+    padding: 20px 20px 18px; margin-bottom: 20px;
+    box-shadow: 0 20px 50px rgba(183,243,74,0.14);
+  }
+  .spot-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .spot-badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+    padding: 5px 12px; border-radius: 999px; background: var(--lime); color: #080B12;
+  }
+  .spot-jump { color: var(--muted); font-size: 12px; font-weight: 700; text-decoration: none; }
+  .spot-jump:hover { color: var(--lime); }
+
+  /* Newsletter / Lead Magnet Inline Form */
   .newsletter {
     background: linear-gradient(135deg, rgba(183,243,74,0.11), rgba(16,21,33,0.96));
     border: 1.5px solid rgba(183,243,74,0.42); border-radius: 22px;
-    padding: 20px 22px; margin-bottom: 22px;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 20px 22px; margin-bottom: 20px;
   }
-  .nl-text { flex: 1 1 280px; }
   .nl-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--lime); letter-spacing: 0.06em; margin-bottom: 6px; }
   .nl-title { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
-  .nl-sub { font-size: 13.5px; color: var(--muted); line-height: 1.4; }
-  .nl-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .nl-sub { font-size: 13.5px; color: var(--muted); line-height: 1.4; margin-bottom: 14px; }
+  .nl-form { display: flex; flex-wrap: wrap; gap: 10px; }
+  .nl-input {
+    flex: 1 1 220px; padding: 12px 16px; border-radius: 13px;
+    background: #070A10; border: 1.5px solid rgba(255,255,255,0.20); color: #fff;
+    font-size: 14px; outline: none; font-family: inherit;
+  }
+  .nl-input:focus { border-color: var(--lime); }
   .nl-btn {
-    text-decoration: none; flex-shrink: 0; padding: 12px 22px; border-radius: 14px;
+    cursor: pointer; border: none; font-family: inherit;
+    flex-shrink: 0; padding: 12px 22px; border-radius: 13px;
     background: var(--lime); color: #080B12; font-weight: 900; font-size: 14px; transition: 0.15s ease;
   }
   .nl-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
-  .nl-copy {
-    cursor: pointer; flex-shrink: 0; padding: 12px 16px; border-radius: 14px;
-    background: rgba(255,255,255,0.08); color: #fff; font-weight: 800; font-size: 13px;
-    border: 1px solid rgba(255,255,255,0.18); font-family: inherit; transition: 0.15s ease;
-  }
-  .nl-copy:hover { border-color: var(--lime); color: var(--lime); }
+  .nl-msg { margin-top: 12px; font-size: 13px; color: #DCFCA8; line-height: 1.45; }
+  .nl-msg a { color: var(--lime); font-weight: 800; }
 
   /* Featured Free Stack Card */
   .stack-card {
     background: linear-gradient(135deg, rgba(230,57,25,0.14), rgba(16,21,33,0.96));
     border: 1.5px solid rgba(230,57,25,0.52); border-radius: 22px;
-    padding: 22px; margin-bottom: 22px;
+    padding: 20px; margin-bottom: 20px;
   }
   .stack-badge {
     display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
     color: #FFB3A5; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
     background: rgba(230,57,25,0.2); border: 1px solid rgba(230,57,25,0.45); margin-bottom: 10px;
   }
-  .stack-title { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 6px; }
-  .stack-sub { font-size: 13.5px; color: var(--muted); line-height: 1.45; margin-bottom: 14px; }
-  .port-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .stack-title { font-size: 21px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .stack-sub { font-size: 13.5px; color: var(--muted); line-height: 1.45; margin-bottom: 12px; }
+  .port-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .port-chip {
     text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     padding: 6px 11px; border-radius: 10px; background: rgba(7,10,16,0.9);
     border: 1px solid rgba(255,255,255,0.14); color: #fff; font-size: 12px; font-weight: 700;
-    transition: 0.15s ease;
   }
   .port-chip span { font-family: 'JetBrains Mono', monospace; color: var(--lime); font-size: 11.5px; }
-  .port-chip:hover { border-color: var(--lime); transform: translateY(-1px); }
+  .port-chip:hover { border-color: var(--lime); }
   .stack-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .stack-dl {
     text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
-    padding: 12px 20px; border-radius: 14px; background: var(--accent); color: #fff;
-    font-weight: 900; font-size: 14px; transition: 0.15s ease;
+    padding: 12px 18px; border-radius: 13px; background: var(--accent); color: #fff;
+    font-weight: 900; font-size: 13.5px;
   }
-  .stack-dl:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .stack-dl.ghost { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); }
 
   /* Hosting / Self-Host 24/7 section */
   .section-title {
     font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
-    letter-spacing: 0.08em; color: var(--lime); text-transform: uppercase; margin: 24px 0 12px;
+    letter-spacing: 0.08em; color: var(--lime); text-transform: uppercase; margin: 22px 0 12px;
   }
-  .host-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .host-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 22px; }
   .host-card {
     background: rgba(16,21,33,0.92); border: 1.5px solid rgba(255,255,255,0.14); border-radius: 20px;
-    padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
   }
   .host-badge {
     display: inline-block; align-self: flex-start;
-    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
     padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #DCE4F5;
   }
-  .host-title { font-size: 17px; font-weight: 800; margin-top: 8px; margin-bottom: 4px; }
-  .host-sub { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .host-title { font-size: 16px; font-weight: 800; margin-top: 8px; margin-bottom: 4px; }
+  .host-sub { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+  .aff-note { font-size: 10.5px; color: var(--lime); font-family: 'JetBrains Mono', monospace; opacity: 0.9; }
   .host-btn {
     text-decoration: none; display: inline-flex; justify-content: center;
-    padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,0.1);
-    color: #fff; font-weight: 800; font-size: 13px; border: 1px solid rgba(255,255,255,0.16);
+    padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.1);
+    color: #fff; font-weight: 800; font-size: 12.5px; border: 1px solid rgba(255,255,255,0.16);
   }
   .host-btn:hover { background: var(--lime); color: #080B12; border-color: var(--lime); }
 
-  .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+  .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
   .search {
-    width: 100%; padding: 14px 18px; border-radius: 16px;
+    width: 100%; padding: 13px 16px; border-radius: 15px;
     background: var(--card); border: 1.5px solid var(--border); color: var(--text);
-    font-size: 15px; outline: none; font-family: inherit;
+    font-size: 14.5px; outline: none; font-family: inherit;
   }
   .search:focus { border-color: var(--lime); }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; }
   .fbtn {
-    padding: 8px 15px; border-radius: 999px; cursor: pointer;
+    padding: 8px 14px; border-radius: 999px; cursor: pointer;
     background: transparent; color: var(--muted); border: 1.5px solid var(--border);
-    font-size: 13px; font-weight: 700; font-family: inherit; transition: 0.15s ease;
+    font-size: 12.5px; font-weight: 700; font-family: inherit; transition: 0.15s ease;
   }
   .fbtn.active { background: var(--lime); color: #080B12; border-color: var(--lime); }
   .list { display: flex; flex-direction: column; gap: 14px; }
   .card {
     background: var(--card); border: 1.5px solid var(--border); border-radius: 22px;
-    padding: 20px 20px 18px; transition: 0.16s ease;
+    padding: 18px 18px 16px; transition: 0.16s ease;
   }
   .card:hover { border-color: rgba(183,243,74,0.45); transform: translateY(-2px); }
   .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
@@ -168,13 +189,13 @@
   .p-win { background: rgba(230,57,25,0.16); color: #FF8A75; border: 1px solid rgba(230,57,25,0.45); }
   .p-web { background: rgba(255,255,255,0.1); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28); }
   .date { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
-  .title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
-  .sub { font-size: 14px; color: var(--muted); line-height: 1.45; margin-bottom: 14px; }
+  .title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .sub { font-size: 13.5px; color: var(--muted); line-height: 1.45; margin-bottom: 12px; }
   .cmd-box {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 10px 14px; border-radius: 12px; background: #070A10; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 14px;
+    padding: 10px 12px; border-radius: 12px; background: #070A10; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 12px;
   }
-  .cmd-txt { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--lime); overflow-x: auto; white-space: nowrap; }
+  .cmd-txt { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--lime); overflow-x: auto; white-space: nowrap; }
   .copy-btn {
     flex-shrink: 0; padding: 6px 12px; border-radius: 8px; cursor: pointer;
     background: rgba(255,255,255,0.1); color: #fff; border: none; font-size: 11.5px; font-weight: 700; font-family: inherit;
@@ -204,11 +225,13 @@
     </div>
   </div>
 
+  <!-- Deep-linked ?tool=<slug> Spotlight renders ABOVE THE FOLD here -->
+  <div id="spotlight-slot"></div>
   <div id="nl-slot"></div>
   <div id="stack-slot"></div>
   <div id="host-slot"></div>
 
-  <div class="section-title">// Featured Tools Directory</div>
+  <div class="section-title" id="directory">// Featured Tools Directory</div>
   <div class="controls">
     <input id="search" class="search" type="search" placeholder="Search tools, repos, or commands..." />
     <div class="filters" id="filters">
@@ -223,13 +246,18 @@
 
   <div class="footer">
     Built by RepoCut · Some cloud/hosting links may support the channel at no extra cost to you.<br>
-    Sponsorships &amp; tool submissions: <a href="sponsor.html">Media Kit</a> · <a href="mailto:repocut.hq@gmail.com">repocut.hq@gmail.com</a>
+    Sponsorships &amp; tool submissions: <a href="sponsor.html">Media Kit</a> · <a href="starter-kit.html">Free Starter Kit</a> · <a href="mailto:repocut.hq@gmail.com">repocut.hq@gmail.com</a>
   </div>
 </div>
 
 <script>
 let ALL_LINKS = [];
 let ACTIVE_FILTER = 'all';
+let NEWSLETTER_CFG = null;
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 
 function pillarClass(p) {
   if (p.includes('Repo')) return 'p-repo';
@@ -237,45 +265,133 @@ function pillarClass(p) {
   return 'p-web';
 }
 
-function renderNewsletter(nl) {
-  if (!nl) return;
-  document.getElementById('nl-slot').innerHTML = `
-    <div class="newsletter">
-      <div class="nl-text">
-        <div class="nl-kicker">WEEKLY EMAIL · FREE</div>
-        <div class="nl-title">${nl.title}</div>
-        <div class="nl-sub">${nl.subtitle}</div>
+/* $0 Privacy-friendly analytics hook (activates automatically once configured in links.json) */
+window.rcTrack = function(ev, label) {
+  try {
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      window.goatcounter.count({ path: '/event/' + ev + (label ? '/' + label : ''), event: true });
+    }
+  } catch (_) {}
+};
+
+function initAnalytics(cfg) {
+  if (!cfg) return;
+  if (cfg.goatcounterSite) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = '//gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', `https://${cfg.goatcounterSite}.goatcounter.com/count`);
+    document.head.appendChild(s);
+  }
+  if (cfg.cloudflareToken) {
+    const s = document.createElement('script');
+    s.defer = true;
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', JSON.stringify({ token: cfg.cloudflareToken }));
+    document.head.appendChild(s);
+  }
+}
+
+function findDeepLinkItem(slug, items) {
+  if (!slug) return null;
+  const q = slug.toLowerCase().trim();
+  return (
+    items.find(x => (x.id || '').toLowerCase() === q) ||
+    items.find(x => (x.id || '').toLowerCase().endsWith('-' + q)) ||
+    items.find(x => (x.title || '').toLowerCase().includes(q)) ||
+    null
+  );
+}
+
+function renderSpotlight(item) {
+  if (!item) return;
+  window._SPOT_CMD = item.command || '';
+  window.rcTrack('deeplink_hit', item.id);
+  document.getElementById('spotlight-slot').innerHTML = `
+    <div class="spotlight" id="spotlight-card">
+      <div class="spot-top">
+        <span class="spot-badge">★ JUMPED FROM VIDEO</span>
+        <a class="spot-jump" href="#directory">Show all tools ↓</a>
       </div>
-      <div class="nl-actions">
-        <a class="nl-btn" href="${nl.providerUrl}">Join Free →</a>
-        <button class="nl-copy" type="button" onclick="copyText('repocut.hq@gmail.com', this, 'Copy Email')">Copy Email</button>
-      </div>
+      <div class="title" style="font-size:22px;">${esc(item.title)}</div>
+      <div class="sub">${esc(item.subtitle)}</div>
+      ${item.command ? `
+        <div class="cmd-box">
+          <span class="cmd-txt">$ ${esc(item.command)}</span>
+          <button class="copy-btn" type="button" onclick="copyText(window._SPOT_CMD, this, 'Copy', 'cmd_copy', '${esc(item.id)}')">Copy</button>
+        </div>` : ''}
+      <a class="open-btn" href="${esc(item.url)}" target="_blank" rel="noopener" onclick="rcTrack('tool_open', '${esc(item.id)}')">Open ${esc(item.title)} →</a>
     </div>`;
 }
+
+function renderNewsletter(nl) {
+  if (!nl) return;
+  NEWSLETTER_CFG = nl;
+  document.getElementById('nl-slot').innerHTML = `
+    <div class="newsletter">
+      <div class="nl-kicker">FREE STARTER KIT + WEEKLY DIGEST</div>
+      <div class="nl-title">${esc(nl.title)}</div>
+      <div class="nl-sub">${esc(nl.subtitle)}</div>
+      <form class="nl-form" onsubmit="return handleNewsletter(event)">
+        <input id="nl-email" class="nl-input" type="email" required placeholder="you@example.com" aria-label="Email address" />
+        <button class="nl-btn" type="submit">Get Free Kit →</button>
+      </form>
+      <div id="nl-msg" class="nl-msg" style="display:none;"></div>
+    </div>`;
+}
+
+window.handleNewsletter = async function(e) {
+  e.preventDefault();
+  const email = document.getElementById('nl-email').value.trim();
+  const msg = document.getElementById('nl-msg');
+  if (!email) return false;
+  window.rcTrack('newsletter_starter_kit', 'submit');
+  const kitUrl = (NEWSLETTER_CFG && NEWSLETTER_CFG.leadMagnetUrl) || 'starter-kit.html';
+  const action = NEWSLETTER_CFG && NEWSLETTER_CFG.formAction;
+  const fallback = (NEWSLETTER_CFG && NEWSLETTER_CFG.fallbackEmail) || 'repocut.hq@gmail.com';
+  if (action) {
+    try {
+      await fetch(action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ email, source: 'repocut.github.io' }),
+      });
+      msg.innerHTML = `You're in! <a href="${esc(kitUrl)}">Open your 2027 Self-Hosted Starter Kit →</a>`;
+    } catch (_) {
+      msg.innerHTML = `Instant access unlocked: <a href="${esc(kitUrl)}">Open your 2027 Self-Hosted Starter Kit →</a>`;
+    }
+  } else {
+    msg.innerHTML = `Starter Kit unlocked! <a href="${esc(kitUrl)}">Open 2027 Self-Hosted Starter Kit + Docker Cheat Sheet →</a> · <a href="mailto:${esc(fallback)}?subject=Weekly%20Digest&body=${encodeURIComponent('Add me: ' + email)}">Join Friday Digest via Email</a>`;
+  }
+  msg.style.display = 'block';
+  return false;
+};
 
 function renderFeaturedStack(stack) {
   if (!stack) return;
   window._STACK_CMD = stack.command || '';
   document.getElementById('stack-slot').innerHTML = `
     <div class="stack-card">
-      <span class="stack-badge">${stack.badge}</span>
-      <div class="stack-title">${stack.title}</div>
-      <div class="stack-sub">${stack.subtitle}</div>
+      <span class="stack-badge">${esc(stack.badge)}</span>
+      <div class="stack-title">${esc(stack.title)}</div>
+      <div class="stack-sub">${esc(stack.subtitle)}</div>
       <div class="port-row">
-        ${(stack.ports || []).map(p => `<a class="port-chip" href="${p.url}" target="_blank" rel="noopener">${p.name} <span>${p.port}</span></a>`).join('')}
+        ${(stack.ports || []).map(p => `<a class="port-chip" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)} <span>${esc(p.port)}</span></a>`).join('')}
       </div>
       ${stack.command ? `
         <div class="cmd-box">
-          <span class="cmd-txt">$ ${stack.command}</span>
-          <button class="copy-btn" type="button" onclick="copyText(window._STACK_CMD, this, 'Copy')">Copy</button>
+          <span class="cmd-txt">$ ${esc(stack.command)}</span>
+          <button class="copy-btn" type="button" onclick="copyText(window._STACK_CMD, this, 'Copy', 'cmd_copy', 'stack')">Copy</button>
         </div>` : ''}
       <div class="stack-actions">
-        <a class="stack-dl" href="${stack.composeUrl}" download="docker-compose.yml">Download docker-compose.yml ↓</a>
+        <a class="stack-dl" href="${esc(stack.composeUrl)}" download="docker-compose.yml" onclick="rcTrack('compose_download', 'local-ai-agent')">Download docker-compose.yml ↓</a>
+        <a class="stack-dl ghost" href="starter-kit.html">Docker Cheat Sheet</a>
       </div>
     </div>`;
 }
 
-window.copyText = function(txt, btn, resetLabel) {
+window.copyText = function(txt, btn, resetLabel, evName, evLabel) {
+  if (evName) window.rcTrack(evName, evLabel);
   navigator.clipboard.writeText(txt).then(() => {
     btn.textContent = 'Copied!';
     setTimeout(() => btn.textContent = resetLabel, 1500);
@@ -287,14 +403,15 @@ function renderHosting(items) {
   document.getElementById('host-slot').innerHTML = `
     <div class="section-title">// Run These Tools 24/7 (Optional Cloud &amp; Hosting)</div>
     <div class="host-grid">
-      ${items.map(h => `
+      ${items.map((h, i) => `
         <div class="host-card">
           <div>
-            <span class="host-badge">${h.badge}</span>
-            <div class="host-title">${h.title}</div>
-            <div class="host-sub">${h.subtitle}</div>
+            <span class="host-badge">${esc(h.badge)}</span>
+            <div class="host-title">${esc(h.title)}</div>
+            <div class="host-sub">${esc(h.subtitle)}</div>
           </div>
-          <a class="host-btn" href="${h.url}" target="_blank" rel="noopener">${h.cta}</a>
+          ${h.isAffiliate ? `<div class="aff-note">Affiliate · supports RepoCut at $0 extra cost</div>` : ''}
+          <a class="host-btn" href="${esc(h.url)}" target="_blank" rel="noopener" onclick="rcTrack('host_click', 'host_${i}')">${esc(h.cta)}</a>
         </div>
       `).join('')}
     </div>`;
@@ -315,25 +432,26 @@ function render() {
   list.innerHTML = items.map((item, i) => `
     <div class="card">
       <div class="card-top">
-        <span class="pillar ${pillarClass(item.pillar)}">${item.pillar}</span>
-        <span class="date">${item.addedDate || ''}</span>
+        <span class="pillar ${pillarClass(item.pillar)}">${esc(item.pillar)}</span>
+        <span class="date">${esc(item.addedDate || '')}</span>
       </div>
-      <div class="title">${item.title}</div>
-      <div class="sub">${item.subtitle}</div>
+      <div class="title">${esc(item.title)}</div>
+      <div class="sub">${esc(item.subtitle)}</div>
       ${item.command ? `
         <div class="cmd-box">
-          <span class="cmd-txt">$ ${item.command}</span>
+          <span class="cmd-txt">$ ${esc(item.command)}</span>
           <button class="copy-btn" onclick="copyCmd(${i}, this)">Copy</button>
         </div>` : ''}
-      <a class="open-btn" href="${item.url}" target="_blank" rel="noopener">Open ${item.title} →</a>
+      <a class="open-btn" href="${esc(item.url)}" target="_blank" rel="noopener" onclick="rcTrack('tool_open', '${esc(item.id)}')">Open ${esc(item.title)} →</a>
     </div>
   `).join('');
   window._VISIBLE = items;
 }
 
 window.copyCmd = function(idx, btn) {
-  const cmd = window._VISIBLE[idx].command;
-  navigator.clipboard.writeText(cmd).then(() => {
+  const item = window._VISIBLE[idx];
+  window.rcTrack('cmd_copy', item.id);
+  navigator.clipboard.writeText(item.command).then(() => {
     btn.textContent = 'Copied!';
     setTimeout(() => btn.textContent = 'Copy', 1400);
   });
@@ -351,10 +469,16 @@ document.getElementById('filters').addEventListener('click', e => {
 fetch('links.json?v=' + Date.now())
   .then(r => r.json())
   .then(data => {
+    initAnalytics(data.analytics);
+    ALL_LINKS = (data.links || []).slice().reverse();
+    const toolParam = new URLSearchParams(window.location.search).get('tool');
+    if (toolParam) {
+      const hit = findDeepLinkItem(toolParam, ALL_LINKS);
+      if (hit) renderSpotlight(hit);
+    }
     renderNewsletter(data.newsletter);
     renderFeaturedStack(data.featuredStack);
     renderHosting(data.hostingGuides);
-    ALL_LINKS = (data.links || []).slice().reverse();
     render();
   });
 </script>
